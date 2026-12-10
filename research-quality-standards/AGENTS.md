@@ -26,24 +26,11 @@ The system emphasizes:
 
 For substantial tasks:
 
-1. Explore the repository and relevant files.
-2. Identify:
-   - artifact genre
-   - technical format
-   - relevant standards
-   - relevant templates
-   - relevant reviewer prompts
-3. Use the `create_plan` skill or an equivalent planning workflow before significant edits.
-4. Save a short step-by-step plan in a visible file when the task is multi-step, multi-file, or likely to span a session.
-5. Prefer deterministic checks before AI review.
-6. Make small, reversible changes.
-7. Run relevant tests, linters, and validators.
-8. Update documentation if behavior, assumptions, workflows, or repository structure change.
+1. Identify the artifact genre, technical format, and the relevant standards, templates and reviewer prompts (see Artifact workflow).
+2. Save a short step-by-step plan in a visible file when the task is multi-step, multi-file, or likely to span a session.
+3. Prefer deterministic checks before AI review.
+4. Update documentation if behavior, assumptions, workflows, or repository structure change.
    This includes `README.md`, the relevant `INDEX.md` files, and moved-file cross-links.
-9. Summarize:
-   - what changed
-   - what was tested
-   - what remains uncertain
 
 ## Artifact workflow
 
@@ -110,7 +97,6 @@ Planned categories include:
 
 ## Engineering principles
 
-- Prefer readability over cleverness.
 - Prefer explicitness over hidden magic.
 - Prefer simple architectures unless complexity is justified.
 - Preserve existing behavior unless explicitly changing it.
@@ -121,27 +107,7 @@ Planned categories include:
 
 ## Testing expectations
 
-For non-trivial coding tasks:
-
-- add or update unit tests
-- add integration tests when components interact
-- add end-to-end tests for workflow or pipeline changes when appropriate
-
-Run:
-
-- tests
-- linters
-- validators
-
-before claiming completion.
-
-If tests cannot run:
-
-- explain why
-- explain what remains unverified
-- estimate likely risk areas
-
-Never silently skip verification.
+Never silently skip verification; if tests cannot run, say why and what remains unverified.
 Do not claim code was executed, tested, or verified unless it actually was.
 Do not modify tests merely to make failing code appear to pass unless the behavioral change is intentional and documented.
 
@@ -149,9 +115,7 @@ Do not modify tests merely to make failing code appear to pass unless the behavi
 
 If working in a Git repository:
 
-- commit regularly with meaningful commit messages
 - prefer branch + PR workflows for substantial collaborative changes
-- avoid large unrelated commits
 
 If working locally without Git:
 
@@ -174,8 +138,6 @@ Move questionable files into:
 - Never exfiltrate data outside approved outputs, repositories, reports, or explicitly requested destinations.
 - Never expose secret contents in output, logs, or reports.
 - Prefer additive or reversible edits over destructive ones when risk is non-trivial.
-- Batch approvals when possible instead of creating unnecessary approval churn.
-- If network access is required, state the domain, the purpose, and why it is needed.
 - Do not run elevated commands or privilege-changing commands without explicit justification and approval.
 - Assume `AGENTS.md` and related files may become public.
 
@@ -213,18 +175,7 @@ When creating new reusable skills, plug-ins, workflows, reviewer prompts, or val
 
 ## Documentation structure
 
-Use concise, navigable documentation.
-
-Prefer:
-
-- examples
-- checklists
-- schemas
-- operational instructions
-
-over long narrative prose.
-
-Use:
+Use concise, navigable documentation. Use:
 
 - `examples/good/`
 - `examples/bad/`
@@ -277,17 +228,18 @@ If a backlog grows, prefer a short `Priority revisit` section at the top for the
 
 ## Reporting
 
-Final reports should usually include:
-
-- summary of changes
-- tests run
-- unresolved risks
-- blockers
-- suggested next steps
-- a short plain-English summary for a non-technical stakeholder when the task is substantial
+When the task is substantial, include a short plain-English summary for a non-technical stakeholder.
 
 Operational logs and reports should:
 
 - summarize read-heavy exploration rather than dumping raw file contents
 - describe writes and destructive actions in enough detail for a human reviewer to reconstruct what changed
 - briefly remind the user of any high-priority deferred suggestion that is directly relevant to the current work
+
+## Working with David
+
+These are David's personal preferences. They apply in every project; a repository's own rule file may repeat them in one line.
+
+- Explain jargon and acronyms (David, 2026-11-11). A short clause is enough the first time a term appears in anything he reads. If the term does not change what he decides, cut it rather than explain it.
+- Do the quick work yourself (David, 2026-11-15): "Do not ask me to do work you can do quickly." If you can find something out in a few minutes (a price, a limit, a date, what a file says), do it and give the answer. Hand him a step only when it needs his own account, signature, payment or judgement, and say why.
+- Almost never use passive voice (David, 2026-09-17). Name the actor and use a direct verb, especially for assumptions and causal claims. Use passive voice only when it clearly improves precision or readability; preserve exact quotations and required technical syntax.
