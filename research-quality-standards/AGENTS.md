@@ -19,7 +19,8 @@ The system emphasizes:
 - Agents have standing permission to stage and commit local changes.
 - Verification is required before claiming completion, not before every commit.
 - Agents should obtain AI review before meaningful substantial commits when available.
-- Agents must pause before push, merge, destructive actions, secret-sensitive changes, deployment or auth changes, or unresolved high-risk ambiguity.
+- Agents must pause before push, destructive actions, secret-sensitive changes, deployment or auth changes, or unresolved high-risk ambiguity.
+- Merging: a repository's own merge rule wins over this one. Where a repository has none, agents merge their own pull requests once checks pass if no human programmer works on the project; where one does, that person merges code, and agents may merge content that does not touch code (David, 2026-12-10).
 - For unattended, long-running, or overnight sessions, use the `unsupervised-overnight-execution` skill.
 
 ## Core workflow
@@ -240,6 +241,6 @@ Operational logs and reports should:
 
 These are David's personal preferences. They apply in every project; a repository's own rule file may repeat them in one line.
 
-- Explain jargon and acronyms (David, 2026-11-11). A short clause is enough the first time a term appears in anything he reads. If the term does not change what he decides, cut it rather than explain it.
+- Explain jargon, and spell out most acronyms unless they are common in his work, such as ORS, ANC, PNC, NGO and RHIYW (David, 2026-11-11; narrowed 2026-12-10). A short clause is enough the first time a term appears in anything he reads. If the term does not change what he decides, cut it rather than explain it.
 - Do the quick work yourself (David, 2026-11-15): "Do not ask me to do work you can do quickly." If you can find something out in a few minutes (a price, a limit, a date, what a file says), do it and give the answer. Hand him a step only when it needs his own account, signature, payment or judgement, and say why.
 - Almost never use passive voice (David, 2026-09-17). Name the actor and use a direct verb, especially for assumptions and causal claims. Use passive voice only when it clearly improves precision or readability; preserve exact quotations and required technical syntax.
