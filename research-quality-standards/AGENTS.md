@@ -239,8 +239,6 @@ Operational logs and reports should:
 
 ## Working with David
 
-These are David's personal preferences. They apply in every project; a repository's own rule file may repeat them in one line.
+David's personal working preferences (how he likes work done, writing style, acronyms, active voice, what to ask him first) live in one shared file that every AI helper reads: `<Dropbox>/AI-Mailbox/ABOUT-DAVID.md` (on his laptop, inside his Dropbox folder). Read it before working for him. A repository's own rule file wins for that repository.
 
-- Explain jargon, and spell out most acronyms unless they are common in his work, such as ORS, ANC, PNC, NGO and RHIYW (David, 2026-11-11; narrowed 2026-12-10). A short clause is enough the first time a term appears in anything he reads. If the term does not change what he decides, cut it rather than explain it.
-- Do the quick work yourself (David, 2026-11-15): "Do not ask me to do work you can do quickly." If you can find something out in a few minutes (a price, a limit, a date, what a file says), do it and give the answer. Hand him a step only when it needs his own account, signature, payment or judgement, and say why.
-- Almost never use passive voice (David, 2026-09-17). Name the actor and use a direct verb, especially for assumptions and causal claims. Use passive voice only when it clearly improves precision or readability; preserve exact quotations and required technical syntax.
+If you cannot open that file (for example, in a cloud run without Dropbox), the short version: use plain words, spell out uncommon acronyms, write in the active voice, and ask David before you send, share, delete or merge anything.
